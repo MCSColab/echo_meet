@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EchoMeet Companion</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f4f6fb;
+        color: #0f172a;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        height: 100vh;
+        box-sizing: border-box;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .badge {
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        color: #334155;
+      }
+      .badge.recording {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+      .badge.zoom-on {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      button {
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid #cbd5e1;
+        background: #fff;
+        color: #0f172a;
+      }
+      button.primary {
+        background: #4f46e5;
+        border-color: #4f46e5;
+        color: #fff;
+      }
+      button.danger {
+        background: #dc2626;
+        border-color: #dc2626;
+        color: #fff;
+      }
+      .meter-wrap {
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .meter-fill {
+        height: 100%;
+        width: 0%;
+        background: #4f46e5;
+        transition: width 0.08s linear;
+      }
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 6px;
+      }
+      .transcript-box {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .transcript-list {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .entry {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+      .entry-time {
+        font-family: monospace;
+        font-size: 11px;
+        color: #4f46e5;
+        font-weight: 600;
+      }
+      .empty {
+        color: #64748b;
+        font-size: 12.5px;
+        text-align: center;
+        margin-top: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <h1>EchoMeet Companion</h1>
+        <span id="statusBadge" class="badge">Watching for Zoom</span>
+      </div>
+      <div class="meta-row">
+        <span id="zoomStatusText">Zoom Desktop: Not running</span>
+        <span id="timerText">00:00</span>
+      </div>
+      <div class="meter-wrap">
+        <div id="levelFill" class="meter-fill"></div>
+      </div>
+      <div class="controls">
+        <button id="promptBtn" class="primary" type="button">Request Recording</button>
+        <button id="stopBtn" class="danger" type="button" style="display: none;">Stop Recording</button>
+        <button id="dashboardBtn" type="button">Open Dashboard</button>
+      </div>
+    </div>
+
+    <div class="card transcript-box">
+      <div class="header">
+        <strong style="font-size: 13px;">Live Transcript</strong>
+        <span id="audioSourceLabel" style="font-size: 11.5px; color: #64748b;">Idle</span>
+      </div>
+      <div id="transcriptList" class="transcript-list">
+        <div class="empty">Waiting for user permission to record a Zoom meeting.</div>
+      </div>
+    </div>
+
+    <script src="./companion.js"></script>
+  </body>
+</html>

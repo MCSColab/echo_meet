@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Zoom Meeting Detected</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      h2 {
+        margin: 0;
+        font-size: 17px;
+      }
+      p {
+        margin: 0;
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.45;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 4px;
+      }
+      input, select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 13px;
+        background: #fff;
+      }
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      button {
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-deny {
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        color: #334155;
+      }
+      .btn-allow {
+        background: #4f46e5;
+        border: none;
+        color: #fff;
+      }
+      .error {
+        color: #dc2626;
+        font-size: 12px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Meeting Detected</h2>
+    <p>
+      Zoom or Google Meet was detected. Would you like EchoMeet to record audio and generate a live timestamped transcript?
+    </p>
+
+    <div>
+      <label for="meetingTitle">Meeting Title</label>
+      <input id="meetingTitle" type="text" placeholder="e.g. Weekly Team Sync" />
+    </div>
+
+    <div>
+      <label for="audioSource">Audio Source</label>
+      <select id="audioSource">
+        <option value="system+mic">Microphone + System Audio (Recommended)</option>
+        <option value="mic">Microphone Only</option>
+        <option value="system">System Audio Only</option>
+      </select>
+    </div>
+
+    <div id="errorBox" class="error"></div>
+
+    <div class="actions">
+      <button id="denyBtn" class="btn-deny" type="button">Deny</button>
+      <button id="allowBtn" class="btn-allow" type="button">Allow Recording</button>
+    </div>
+
+    <script src="./prompt.js"></script>
+  </body>
+</html>
